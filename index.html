@@ -78,7 +78,7 @@
 <details class="audit calc-method"><summary>Qué incluye cada plan</summary><p><strong>Captación WhatsApp.</strong> Hasta una campaña de Meta, dos conjuntos y cuatro variantes al mes. Guiones, etiquetas, tablero y seguimiento manual. Auditoría de 30 chats al inicio y 15 por mes. Una sesión mensual.</p><p><strong>Reservas Directas.</strong> Suma hasta dos campañas Meta y dos Google Search, seis variantes en total, optimización de una página y Google Business Profile, formulario web, CRM, un flujo de calificación y dos seguimientos. Dos sesiones al mes.</p><p><strong>Marketing 360.</strong> Suma un piloto de TikTok Ads, uno de ChatGPT Ads, diez variantes totales, ocho piezas orgánicas maestras al mes (cuatro videos y cuatro gráficas), asistente web y WhatsApp ES/EN, hasta cuatro flujos, un conector estándar con API y acceso compatibles, dos páginas SEO/GEO y reunión semanal. El hotel aporta material real y gestiona las excepciones de recepción.</p></details><p class="fine">El tablero propuesto sigue fuente, campaña, consulta calificada, reserva confirmada, ingresos, cancelaciones y costo por reserva. En el plan 360 se unifican los estados en el CRM y se deduplica por ID de reserva. ChatGPT Ads está disponible para anunciantes en Colombia y se activa tras validar cuenta, facturación y condiciones de campaña. <a href="https://openai.com/es-419/index/chatgpt-ads-expands-26-new-countries/" target="_blank" rel="noopener">Disponibilidad oficial de ChatGPT Ads</a> · El piloto inicial de TikTok está planteado para siete días, sujeto a <a href="https://ads.tiktok.com/resources/help/article/budget?aadvid=7696841474712797236" target="_blank" rel="noopener">mínimos de TikTok Ads</a>.</p>
 </section>
 
-<section class="section calculator" id="cotizador"><div class="wrap"><span class="eyebrow">Cotizador de crecimiento</span><h2>Arma tu escenario de 90 días.</h2><p class="lead">Parte de un plan o personalízalo con las plataformas que quieres activar. Cada plataforma cambia los honorarios, la implementación y la pauta sugerida. Ajusta el ROAS o ingresa una meta de facturación de 90 días. El cotizador actualiza el mínimo de planeación según la pauta y estima cuántas reservas necesitarías para alcanzar tu objetivo.</p>
+<section class="section calculator" id="cotizador"><div class="wrap"><span class="eyebrow">Cotizador de crecimiento</span><h2>Arma tu escenario de 90 días.</h2><p class="lead">Parte de un plan o personalízalo con las plataformas que quieres activar. Cada plataforma cambia los honorarios, la implementación y la pauta sugerida. Ajusta el ROAS o la meta de facturación de 90 días y el otro valor se recalcula. El cotizador muestra cuántas reservas necesitas al mes y cómo se compara la meta con el escenario de referencia.</p>
 <noscript>Activa JavaScript en tu navegador para usar la calculadora.</noscript>
 <div class="plans" aria-label="Escenarios iniciales">
 <button class="plan" type="button" data-plan="base" aria-pressed="false"><strong>Captación WhatsApp</strong><span>Meta Ads a WhatsApp · $6.350.000 / 90 días</span></button>
@@ -104,21 +104,23 @@
 <fieldset class="slider"><legend>Presupuesto y meta de 90 días</legend>
 <div class="numbers">
 <label>Pauta mensual (COP)<input id="media" type="number" min="0" max="1000000000" step="1" value="2000000" inputmode="numeric" aria-describedby="suggestedMedia"></label>
-<label>Meta de facturación / 90 días (COP)<input id="target" type="number" min="0" max="100000000000" step="any" value="48000000" inputmode="numeric" aria-describedby="targetHint"></label>
+<label>Meta de facturación / 90 días (COP)<input id="target" type="number" min="0" max="999999999999999" step="1" inputmode="numeric" aria-describedby="targetHint"></label>
+<label>ROAS objetivo de la pauta (×)<input id="roas" type="number" min="0" step="any" inputmode="decimal" aria-describedby="targetHint"></label>
 <label>Margen de contribución (%)<input id="margin" type="number" min="0" max="100" step="any" value="55" inputmode="decimal"></label>
 </div>
 <div class="budget-reference"><span id="suggestedMedia"></span><button id="useSuggested" type="button" class="btn outline" hidden>Usar pauta sugerida</button></div>
-<div class="slider"><label for="roas"><span>ROAS objetivo de la pauta</span><strong id="roasText">8×</strong></label><input id="roas" type="range" min="8" max="20" step="0.1" value="8"></div>
-<p id="targetHint" class="target-hint" aria-live="polite"></p>
+<p id="targetHint" class="target-hint">ROAS × pauta acumulada de 90 días = meta de facturación.</p>
 </fieldset>
-<p class="fine">El margen inicial es editable. Los resultados son metas de planeación sujetas a disponibilidad, demanda, cancelaciones y cierre.</p>
+<p class="fine">El margen inicial es editable. Valida las metas con la disponibilidad del hotel, la demanda y los cierres confirmados.</p>
 </form>
 <aside class="result" aria-label="Resultado de la cotización">
 <span class="eyebrow" id="tier">Reservas Directas</span>
 <h3>Tu escenario a 90 días</h3>
 <div aria-live="polite" aria-atomic="true"><div class="big" id="revenue">—</div><p id="revenueLabel">Ingresos atribuidos a pauta, escenario trimestral</p>
 <dl>
-<div><dt>Reservas estimadas / 90 días</dt><dd id="bookings">—</dd></div>
+<div><dt>ROAS objetivo</dt><dd id="roasText">—</dd></div>
+<div><dt>Reservas necesarias / mes</dt><dd id="bookingsMonth">—</dd></div>
+<div><dt>Reservas necesarias / 90 días</dt><dd id="bookings">—</dd></div>
 <div><dt>Honorarios JK / mes</dt><dd id="fee">—</dd></div>
 <div><dt>Pauta / mes</dt><dd id="mediaOutput">—</dd></div>
 <div><dt>Bolsa de tecnología / mes</dt><dd id="tech">—</dd></div>
@@ -126,14 +128,14 @@
 <div><dt>Primer mes</dt><dd id="first">—</dd></div>
 <div><dt>Inversión de 90 días</dt><dd id="total">—</dd></div>
 <div><dt>ROAS de equilibrio</dt><dd id="breakEven">—</dd></div>
-<div><dt>Contribución estimada / 90 días</dt><dd id="net">—</dd></div>
+<div><dt>Contribución si se cumple la meta</dt><dd id="net">—</dd></div>
 </dl></div>
-<p id="baseline" class="baseline" hidden></p>
+<div id="baseline" class="baseline" hidden><p id="salesGoal"></p><p id="referenceProjection"></p></div>
 <details class="pricing-breakdown" id="pricingBreakdown"><summary>Desglose de honorarios y pauta por canal</summary><ul id="pricingItems"></ul></details>
 <div class="notes"><p id="recommendation"></p><p id="scopeSummary"></p><p id="message" role="status" hidden></p></div>
 <div class="actions"><a class="btn" id="whatsapp" href="https://wa.me/573216969350" target="_blank" rel="noopener">Validar mi plan con JK</a><button class="btn outline" type="button" id="download">Descargar resumen</button></div>
 </aside></div>
-<details class="audit calc-method"><summary>Cómo se calcula y qué incluye la inversión</summary><p>ROAS = facturación atribuida ÷ pauta. El rango de referencia proyecta reservas e ingresos con la pauta acumulada del trimestre. La meta personalizada muestra las reservas aproximadas necesarias para alcanzarla. El ROAS de equilibrio para 90 días usa pauta, honorarios, tecnología, implementación y margen de contribución. La contribución estimada aplica ese margen a los ingresos y descuenta toda la inversión del trimestre. Usar el ingreso por reserva después de impuestos y reembolsos, antes de costos variables.</p><p>Honorarios y pauta en COP. En el plan personalizado, los honorarios suman coordinación, gestión de cada plataforma y las mejoras seleccionadas que tienen cargo. La pauta se paga directamente en las plataformas. Precios de referencia del 2 de diciembre de 2026, con vigencia original de 15 días y antes de impuestos. Honorarios, bolsa tecnológica e implementación se pagan por anticipado. Bolsa tecnológica sujeta a consumo y excedentes aprobados. Piloto recomendado de 90 días con servicio mensual sin permanencia obligatoria. Rodaje, comisiones, personal de ventas y desarrollos a medida se cotizan por separado. Las proyecciones dependen de demanda, disponibilidad, cancelaciones y cierre.</p></details>
+<details class="audit calc-method"><summary>Cómo se calcula y qué incluye la inversión</summary><p>ROAS = facturación atribuida ÷ pauta del trimestre. La meta comercial inicial aumenta según el número de plataformas y se puede editar. La proyección de referencia aplica el modelo de rendimiento a la pauta elegida. El ROAS de equilibrio para 90 días usa pauta, honorarios, tecnología, implementación y margen de contribución. La contribución estimada aplica ese margen a los ingresos y descuenta toda la inversión del trimestre. Usar el ingreso por reserva después de impuestos y reembolsos, antes de costos variables.</p><p>Honorarios y pauta en COP. En el plan personalizado, los honorarios suman coordinación, gestión de cada plataforma y las mejoras seleccionadas que tienen cargo. La pauta se paga directamente en las plataformas. Precios de referencia del 2 de diciembre de 2026, con vigencia original de 15 días y antes de impuestos. Honorarios, bolsa tecnológica e implementación se pagan por anticipado. Bolsa tecnológica sujeta a consumo y excedentes aprobados. Piloto recomendado de 90 días con servicio mensual sin permanencia obligatoria. Rodaje, comisiones, personal de ventas y desarrollos a medida se cotizan por separado. Las proyecciones dependen de demanda, disponibilidad, cancelaciones y cierre.</p></details>
 </div></section>
 <section class="closing"><div class="wrap close-grid"><div><h2>Dejemos lista la primera ruta de reserva.</h2><p>Comparte tu escenario con JK Marketing. Validamos ticket, disponibilidad y alcance en una reunión de arranque para definir la primera campaña y fijar las metas de cada mes.</p></div><a class="btn" href="#cotizador">Armar mi plan de 90 días</a></div></section>
 </main>
@@ -161,6 +163,9 @@ const coordination = {name:'Coordinación base',fee:400000,setup:200000,tech:0};
 const destinationNames = {web:'Web / motor de reservas',wa:'WhatsApp',both:'Web + WhatsApp'};
 const reference = {low:{roas:8, bookingsPerMillion:32}, high:{roas:10, bookingsPerMillion:40}};
 const months = 3;
+const bookingGoal = {min:280,max:300};
+const goalIncreaseByChannels = [0,0,.15,.225,.30];
+const revenuePerBooking = 1e6 * reference.low.roas / reference.low.bookingsPerMillion;
 const get = id => document.getElementById(id);
 const form = get('config');
 const moneyFormat = new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0});
@@ -170,7 +175,7 @@ const money = value => moneyFormat.format(value);
 const multiple = value => precise.format(value) + '×';
 const checked = name => Array.from(form.querySelectorAll('[name='+name+']:checked'), input => input.value);
 const numberValue = id => get(id).validity.valid && get(id).value !== '' ? Number(get(id).value) : null;
-let targetMode = false;
+let goalMode = 'plan';
 let customMedia = false;
 let scenarioText = '';
 function choosePlan(key){
@@ -181,8 +186,7 @@ function choosePlan(key){
   }
   get('destination').value = plan.destination;
   customMedia = false;
-  get('roas').value = reference.low.roas;
-  targetMode = false;
+  goalMode = 'plan';
   refresh();
 }
 function refresh(){
@@ -213,52 +217,68 @@ function refresh(){
   get('useSuggested').hidden = !suggested || !customMedia;
   const enteredMedia = numberValue('media');
   const media = channels.length ? enteredMedia : 0;
-  const enteredTarget = numberValue('target');
   const margin = numberValue('margin');
-  const slider = get('roas');
+  const roasInput = get('roas');
+  const targetInput = get('target');
   get('media').disabled = !channels.length;
-  slider.disabled = !media;
-  get('target').disabled = !media;
+  roasInput.disabled = !media;
+  targetInput.disabled = !media;
   const quarterMedia = media === null ? null : media * months;
-  const minimumRevenue = quarterMedia * reference.low.roas;
-  const belowMinimum = targetMode && enteredTarget !== null && media > 0 && enteredTarget < minimumRevenue;
-  const revenue = media > 0
-    ? (targetMode && enteredTarget !== null ? Math.max(enteredTarget, minimumRevenue) : quarterMedia * Number(slider.value))
-    : null;
-  if(!targetMode && revenue !== null) get('target').value = Math.round(revenue);
-  const roas = revenue === null ? null : revenue / quarterMedia;
-  if(targetMode && roas !== null) slider.value = Math.min(roas, Number(slider.max));
-  get('roasText').textContent = roas === null ? '—' : multiple(roas) + (roas > Number(slider.max) ? ' (meta ingresada)' : '');
-  get('targetHint').textContent = belowMinimum ? 'La proyección aplica el mínimo de ' + money(minimumRevenue) + ' para la pauta seleccionada.' : '';
-  const baseline = get('baseline');
-  baseline.hidden = !media;
+  const goalIncrease = goalIncreaseByChannels[channels.length];
+  const lowGoal = bookingGoal.min + Math.round(bookingGoal.min * goalIncrease);
+  const highGoal = bookingGoal.max + Math.round(bookingGoal.max * goalIncrease);
+  const planRevenue = lowGoal * months * revenuePerBooking;
+  let revenue = null;
+  let roas = null;
   if(media > 0){
-    const low = Math.floor(quarterMedia * reference.low.bookingsPerMillion / 1e6);
-    const high = Math.floor(quarterMedia * reference.high.bookingsPerMillion / 1e6);
-    baseline.textContent = 'Referencia de 90 días · ' + decimals.format(low) + '–' + decimals.format(high) + ' reservas · ' +
-      money(minimumRevenue) + '–' + money(quarterMedia * reference.high.roas) + ' en ingresos.';
+    if(goalMode === 'roas'){
+      roas = numberValue('roas');
+      const projected = roas === null ? null : roas * quarterMedia;
+      revenue = projected !== null && Number.isSafeInteger(Math.round(projected)) && projected <= Number(targetInput.max) ? Math.round(projected) : null;
+    } else {
+      revenue = goalMode === 'target' ? numberValue('target') : planRevenue;
+      roas = revenue === null ? null : revenue / quarterMedia;
+    }
   }
+  if(goalMode !== 'target') targetInput.value = revenue ?? '';
+  if(goalMode !== 'roas') roasInput.value = roas === null ? '' : Number(roas.toPrecision(12));
+  get('roasText').textContent = revenue === null || roas === null ? '—' : multiple(roas);
+  const baseline = get('baseline');
+  baseline.hidden = !(media > 0);
+  const goalLine = 'Meta comercial inicial: ' + lowGoal + '–' + highGoal + ' reservas al mes' +
+    (goalIncrease ? ' (+' + decimals.format(goalIncrease * 100) + '% frente a Captación WhatsApp)' : '') +
+    ' · ' + money(planRevenue) + '–' + money(highGoal * months * revenuePerBooking) + ' en 90 días.';
+  const monthlyBookingsLow = Math.floor(media * reference.low.bookingsPerMillion / 1e6);
+  const monthlyBookingsHigh = Math.floor(media * reference.high.bookingsPerMillion / 1e6);
+  const projectionLine = 'Proyección con pauta actual: ' + monthlyBookingsLow + '–' + monthlyBookingsHigh +
+    ' reservas al mes · ' + money(quarterMedia * reference.low.roas) + '–' +
+    money(quarterMedia * reference.high.roas) + ' en 90 días.';
+  get('salesGoal').textContent = baseline.hidden ? '' : goalLine;
+  get('referenceProjection').textContent = baseline.hidden ? '' : projectionLine;
   const monthlyCost = media === null ? null : fee + tech + media;
   const quarterCost = monthlyCost === null ? null : monthlyCost * months + setup;
   const contribution = revenue === null || margin === null || quarterCost === null ? null : revenue * margin / 100 - quarterCost;
   const breakEven = media > 0 && margin > 0 ? quarterCost / (quarterMedia * margin / 100) : null;
-  const bookings = revenue === null ? null : Math.floor(revenue / (1e6 * reference.low.roas) * reference.low.bookingsPerMillion);
+  const bookings = revenue === null ? null : Math.ceil(revenue / revenuePerBooking);
+  const bookingsMonth = revenue === null ? null : Math.ceil(revenue / (months * revenuePerBooking));
   get('tier').textContent = planName;
   get('revenue').textContent = revenue === null || !media ? '—' : money(revenue);
-  get('revenueLabel').textContent = media > 0 ? 'Ingresos atribuidos a pauta, escenario trimestral' : 'Añade pauta para proyectar ingresos publicitarios.';
+  get('revenueLabel').textContent = media > 0 ? 'Meta de facturación de 90 días' : 'Añade pauta para proyectar ingresos publicitarios.';
   get('fee').textContent = money(fee);
   get('mediaOutput').textContent = media === null ? '—' : money(media);
   get('tech').textContent = money(tech);
   get('setup').textContent = money(setup);
   get('first').textContent = monthlyCost === null ? '—' : money(monthlyCost + setup);
   get('total').textContent = quarterCost === null ? '—' : money(quarterCost);
-  get('bookings').textContent = bookings === null ? '—' : '≈ ' + decimals.format(bookings);
+  get('bookings').textContent = bookings === null ? '—' : decimals.format(bookings);
+  get('bookingsMonth').textContent = bookingsMonth === null ? '—' : decimals.format(bookingsMonth);
   get('breakEven').textContent = breakEven === null ? '—' : multiple(breakEven);
   get('net').textContent = contribution === null || !media ? '—' : money(contribution);
   const recommendations = [];
   if(!channels.length) recommendations.push('Activa una plataforma para simular ingresos de pauta.');
   else if(media !== null && media < suggested) recommendations.push('Con esta pauta conviene priorizar los canales seleccionados antes del lanzamiento.');
   if(channels.includes('gpt') || channels.includes('tiktok')) recommendations.push('Confirmaremos requisitos de cuenta, creativos y mínimos de cada plataforma antes del lanzamiento.');
+  if(roas !== null && revenue !== null && roas > reference.high.roas) recommendations.push('Esta meta exige un ROAS superior al escenario de referencia con la pauta actual.');
   if(breakEven !== null && roas !== null && roas < breakEven) recommendations.push('Con estos supuestos, la meta queda por debajo del punto de equilibrio.');
   const channelList = selectedChannels.map(channel => channel.name).join(', ');
   const scopeList = selectedScopes.map(scope => scope.name).join(', ');
@@ -298,11 +318,12 @@ function refresh(){
     'Inversión de 90 días: ' + get('total').textContent,
     'ROAS objetivo: ' + get('roasText').textContent,
     'Margen de contribución: ' + (margin === null ? '—' : decimals.format(margin) + '%'),
-    'Facturación trimestral simulada: ' + get('revenue').textContent,
-    'Reservas estimadas en 90 días: ' + get('bookings').textContent,
-    ...(baseline.hidden ? [] : [baseline.textContent]),
+    'Meta de facturación a 90 días: ' + get('revenue').textContent,
+    'Reservas necesarias al mes: ' + get('bookingsMonth').textContent,
+    'Reservas necesarias en 90 días: ' + get('bookings').textContent,
+    ...(baseline.hidden ? [] : [goalLine, projectionLine]),
     'ROAS de equilibrio: ' + get('breakEven').textContent,
-    'Contribución trimestral estimada: ' + get('net').textContent,
+    'Contribución trimestral si se cumple la meta: ' + get('net').textContent,
     'Estimación en COP. Impuestos y costos externos se validan con el alcance.'
   ].join('\n');
   get('whatsapp').href = 'https://wa.me/573216969350?text=' + encodeURIComponent('Hola, JK. Quiero validar este plan para Quinta Seis Tres.\n\n' + scenarioText);
@@ -311,8 +332,7 @@ function refresh(){
 form.addEventListener('submit', event => event.preventDefault());
 form.addEventListener('input', event => {
   if(event.target.id === 'media') customMedia = true;
-  if(event.target.id === 'target') targetMode = true;
-  if(event.target.id === 'roas') targetMode = false;
+  if(event.target.id === 'target' || event.target.id === 'roas') goalMode = event.target.id;
   get('message').hidden = true;
   refresh();
 });
