@@ -82,9 +82,9 @@
 <section class="section calculator" id="cotizador"><div class="wrap"><span class="eyebrow">Cotizador de crecimiento</span><h2>Arma tu escenario de 90 días.</h2><p class="lead">Parte de un plan o personalízalo con las plataformas que quieres activar. Cada plataforma cambia el presupuesto. Ingresa tu meta de facturación, las reservas al mes, el ticket promedio y el margen para estimar el retorno y compartir tu plan.</p>
 <noscript>Activa JavaScript en tu navegador para usar la calculadora.</noscript>
 <div class="plans" aria-label="Escenarios iniciales">
-<button class="plan" type="button" data-plan="base" aria-pressed="false"><strong>Captación WhatsApp</strong><span>Meta Ads a WhatsApp · $7.550.000 / 90 días</span></button>
-<button class="plan" type="button" data-plan="growth" aria-pressed="true"><strong>Reservas Directas</strong><span>Google + Meta · $12.150.000 / 90 días</span></button>
-<button class="plan" type="button" data-plan="full" aria-pressed="false"><strong>Marketing 360</strong><span>Cuatro plataformas · $20.100.000 / 90 días</span></button>
+<button class="plan" type="button" data-plan="base" aria-pressed="false"><strong>Captación WhatsApp</strong><span>Meta Ads a WhatsApp · $8.450.000 / 90 días</span></button>
+<button class="plan" type="button" data-plan="growth" aria-pressed="true"><strong>Reservas Directas</strong><span>Google + Meta · $13.650.000 / 90 días</span></button>
+<button class="plan" type="button" data-plan="full" aria-pressed="false"><strong>Marketing 360</strong><span>Cuatro plataformas · $23.100.000 / 90 días</span></button>
 </div>
 <div class="calc-grid">
 <form class="config" id="config">
@@ -149,10 +149,10 @@ const presets = {
   full: {name:'Marketing 360', channels:['google','meta','tiktok','gpt'], scopes:['organic','web','local','track','auto'], destination:'both'}
 };
 const channelRates = {
-  google:{name:'Google Ads', fee:250000, setup:250000, media:1200000},
-  meta:{name:'Meta Ads', fee:400000, setup:150000, media:900000},
-  tiktok:{name:'TikTok Ads', fee:175000, setup:300000, media:900000},
-  gpt:{name:'ChatGPT Ads', fee:175000, setup:250000, media:500000}
+  google:{name:'Google Ads', fee:250000, setup:250000, media:1500000},
+  meta:{name:'Meta Ads', fee:400000, setup:150000, media:1150000},
+  tiktok:{name:'TikTok Ads', fee:175000, setup:300000, media:1150000},
+  gpt:{name:'ChatGPT Ads', fee:175000, setup:250000, media:700000}
 };
 const scopeRates = {
   organic:{name:'Redes orgánicas',fee:50000,setup:100000,tech:0},
@@ -205,8 +205,8 @@ function refresh(){
   }
   const suggestedByChannel = channels.map(key => {
     if(key !== 'meta') return channelRates[key].media;
-    if(channels.length === 1) return 1200000;
-    return channels.length < 4 && channels.includes('google') ? 800000 : channelRates.meta.media;
+    if(channels.length === 1) return 1500000;
+    return channels.length < 4 && channels.includes('google') ? 1000000 : channelRates.meta.media;
   });
   const media = suggestedByChannel.reduce((total, value) => total + value, 0);
   const quarterMedia = media * months;
